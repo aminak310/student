@@ -11,7 +11,7 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!auth()->check() || auth()->user()->role !== User::ROLE_ADMIN) {
+        if (!auth()->check() || (int) auth()->user()->role !== User::ROLE_ADMIN) {
             abort(403, 'Access Denied. Admins only.');
         }
 

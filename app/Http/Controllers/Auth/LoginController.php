@@ -11,7 +11,7 @@ class LoginController extends Controller
 {
     use AuthenticatesUsers;
 
-    protected $redirectTo = '/home';
+    protected $redirectTo = '/user/dashboard';
 
     public function __construct()
     {
@@ -19,13 +19,12 @@ class LoginController extends Controller
         $this->middleware('auth')->only('logout');
     }
 
-    // Role-based redirect after login
     protected function authenticated(Request $request, $user)
     {
         if ($user->role === User::ROLE_ADMIN) {
             return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->route('home');
+        return redirect()->route('user.dashboard');
     }
 }

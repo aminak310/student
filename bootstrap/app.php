@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($user && $user->role === \App\Models\User::ROLE_ADMIN) {
                 return route('admin.dashboard');
             }
-            return route('home');
+            return route('user.dashboard');
         });
 
         $middleware->alias([

@@ -11,7 +11,7 @@ class UserMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!auth()->check() || auth()->user()->role !== User::ROLE_USER) {
+        if (!auth()->check() || (int) auth()->user()->role !== User::ROLE_USER) {
             abort(403, 'Access Denied. Users only.');
         }
 
