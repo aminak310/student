@@ -30,7 +30,16 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
-
+                        @auth
+                            @if(auth()->user()->isUser())
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('user.articles.*') ? 'active fw-semibold' : '' }}"
+                                       href="{{ route('user.articles.index') }}">
+                                        <i class="bi bi-file-earmark-text me-1"></i> My Articles
+                                    </a>
+                                </li>
+                            @endif
+                        @endauth
                     </ul>
 
                     <!-- Right Side Of Navbar -->

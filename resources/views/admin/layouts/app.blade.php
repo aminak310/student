@@ -150,6 +150,10 @@
            class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
             <i class="bi bi-people"></i> Users
         </a>
+        <a href="{{ route('admin.articles.index') }}"
+           class="nav-link {{ request()->routeIs('admin.articles.*') ? 'active' : '' }}">
+            <i class="bi bi-file-earmark-text"></i> Articles
+        </a>
     </nav>
 
     <div class="sidebar-footer">

@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
+use App\Http\Controllers\User\ArticleController as UserArticleController;
 
 // ─── Public ───────────────────────────────────────────────
 Route::get('/', function () {
@@ -16,17 +18,20 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
 });
 
-// ─── User Dashboard ───────────────────────────────────────
+// ─── User ─────────────────────────────────────────────────
 Route::middleware(['auth', 'user'])->prefix('user')->name('user.')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('user.dashboard');
-    })->name('dashboard');
+
+    // Dashboard → shows articles directly
+    Route::get('/dashboard', [UserArticleController::class, 'dashboard'])->name('dashboard');
+
+    // Articles
+    Route::resource('articles', UserArticleController::class)
+         ->only(['index', 'create', 'store', 'show']);
 });
 
 // ─── Admin ────────────────────────────────────────────────
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
 
-    // Dashboard
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
     // Users CRUD
@@ -37,4 +42,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('/users/{user}',      [AdminController::class, 'update']) ->name('users.update');
     Route::delete('/users/{user}',   [AdminController::class, 'destroy'])->name('users.destroy');
 
+    // Articles
+    Route::resource('articles', AdminArticleController::class)
+         ->only(['index', 'show', 'edit', 'update']);
 });

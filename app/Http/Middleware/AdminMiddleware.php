@@ -11,8 +11,13 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!auth()->check() || (int) auth()->user()->role !== User::ROLE_ADMIN) {
-            abort(403, 'Access Denied. Admins only.');
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
+
+        if ((int) auth()->user()->role !== User::ROLE_ADMIN) {
+            // Not admin → redirect to user dashboard
+            return redirect()->route('user.dashboard');
         }
 
         return $next($request);
