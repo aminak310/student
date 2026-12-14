@@ -45,4 +45,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // Articles
     Route::resource('articles', AdminArticleController::class)
          ->only(['index', 'show', 'edit', 'update']);
+
+    Route::patch('/articles/{article}/reject', [AdminArticleController::class, 'reject'])
+         ->name('articles.reject');
 });
