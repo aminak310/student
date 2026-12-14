@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->text('body');
-            $table->enum('status', ['pending', 'approved', 'improved'])->default('pending');
+            $table->enum('status', ['pending', 'approved', 'rejected', 'improved'])->default('pending');
             $table->text('admin_note')->nullable();
             $table->timestamps();
         });

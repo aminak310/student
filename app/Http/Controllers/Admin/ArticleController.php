@@ -58,4 +58,14 @@ class ArticleController extends Controller
         return redirect()->route('admin.articles.index')
                          ->with('success', 'Article rejected successfully.');
     }
+
+    public function approve(Article $article)
+    {
+        $article->update([
+            'status' => Article::STATUS_APPROVED,
+        ]);
+
+        return redirect()->back()
+                         ->with('success', 'Article approved successfully.');
+    }
 }

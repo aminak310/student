@@ -5,9 +5,26 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <a href="{{ route('admin.articles.index') }}" class="btn btn-sm btn-outline-secondary">← Back</a>
-    <a href="{{ route('admin.articles.edit', $article) }}" class="btn btn-sm btn-primary">
-        <i class="bi bi-check-circle me-1"></i> Approve
-    </a>
+    <div class="d-flex gap-2">
+        @if($article->status !== 'approved')
+            <form action="{{ route('admin.articles.approve', $article) }}" method="POST">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Approve this article?')">
+                    <i class="bi bi-check-circle me-1"></i> Approve
+                </button>
+            </form>
+        @endif
+        @if($article->status !== 'rejected')
+            <form action="{{ route('admin.articles.reject', $article) }}" method="POST">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to reject this article?')">
+                    <i class="bi bi-x-circle me-1"></i> Reject
+                </button>
+            </form>
+        @endif
+    </div>
 </div>
 
 <div class="row">
@@ -24,6 +41,8 @@
                     </div>
                     @if($article->status === 'approved')
                         <span class="badge bg-success px-3 py-2">✔ Approved</span>
+                    @elseif($article->status === 'rejected')
+                        <span class="badge bg-danger px-3 py-2">✖ Rejected</span>
                     @else
                         <span class="badge bg-warning text-dark px-3 py-2">⏳ Pending</span>
                     @endif

@@ -7,7 +7,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        DB::statement("ALTER TABLE articles MODIFY status ENUM('pending', 'approved', 'improved') NOT NULL DEFAULT 'pending'");
+        DB::statement("ALTER TABLE articles MODIFY status ENUM('pending', 'approved', 'rejected', 'improved') NOT NULL DEFAULT 'pending'");
     }
 
     public function down(): void

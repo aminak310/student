@@ -35,6 +35,8 @@
                         <td>
                             @if($article->status === 'approved')
                                 <span class="badge bg-success">✔ Approved</span>
+                            @elseif($article->status === 'rejected')
+                                <span class="badge bg-danger">✖ Rejected</span>
                             @else
                                 <span class="badge bg-warning text-dark">⏳ Pending</span>
                             @endif
@@ -43,7 +45,20 @@
                         <td class="text-center pe-4">
                             <div class="d-flex justify-content-center gap-2">
                                 <a href="{{ route('admin.articles.show', $article) }}" class="btn btn-sm btn-outline-secondary">View</a>
-                                <a href="{{ route('admin.articles.edit', $article) }}" class="btn btn-sm btn-primary">Approve</a>
+                                @if($article->status !== 'approved')
+                                    <form action="{{ route('admin.articles.approve', $article) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Approve this article?')">Approve</button>
+                                    </form>
+                                @endif
+                                @if($article->status !== 'rejected')
+                                    <form action="{{ route('admin.articles.reject', $article) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to reject this article?')">Reject</button>
+                                    </form>
+                                @endif
                             </div>
                         </td>
                     </tr>
