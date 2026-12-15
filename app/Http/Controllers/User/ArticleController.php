@@ -15,11 +15,22 @@ class ArticleController extends Controller
 
     public function dashboard()
     {
-        $articles = Article::where('user_id', auth()->id())
-                           ->latest()
-                           ->paginate(10);
+        $query = Article::where('user_id', auth()->id());
 
-        return view('user.dashboard', compact('articles'));
+        $articles = $query->latest()->paginate(10);
+
+        $totalArticles = (clone $query)->count();
+        $approvedCount = (clone $query)->where('status', Article::STATUS_APPROVED)->count();
+        $pendingCount = (clone $query)->where('status', Article::STATUS_PENDING)->count();
+        $rejectedCount = (clone $query)->where('status', Article::STATUS_REJECTED)->count();
+
+        return view('user.dashboard', compact(
+            'articles',
+            'totalArticles',
+            'approvedCount',
+            'pendingCount',
+            'rejectedCount'
+        ));
     }
 
     public function index()
