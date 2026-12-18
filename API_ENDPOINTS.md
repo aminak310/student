@@ -129,6 +129,23 @@ Roles:
 - `1` = Admin
 - `2` = Regular User
 
+## Controller Structure
+
+```text
+app/Http/Controllers/Api/
+├── Auth/
+│   └── AuthController.php
+├── User/
+│   └── ArticleController.php
+└── Admin/
+    ├── ArticleController.php
+    └── UserController.php
+```
+
+- `Auth` contains registration, login, logout, and authenticated-user APIs.
+- `User` contains regular-user article APIs.
+- `Admin` contains admin-only article and user management APIs.
+
 ## Standard JSON Responses
 
 ```json
